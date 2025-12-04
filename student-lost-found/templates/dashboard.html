@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard | Student Lost and Found Portal</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f0f8ff;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            text-align: center;
+            padding-top: 80px;
+        }
+
+        h1 {
+            color: #003366;
+            margin-bottom: 30px;
+        }
+
+        .card-container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+        }
+
+        .card {
+            background-color: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            padding: 40px 30px;
+            width: 220px;
+            transition: transform 0.2s ease;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+        }
+
+        .card h2 {
+            color: #005cbf;
+            font-size: 20px;
+            margin-top: 0;
+        }
+
+        .logout {
+            margin-top: 60px;
+        }
+
+        .logout a {
+            color: #ff3333;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .logout a:hover {
+            text-decoration: underline;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Welcome to the Student Lost and Found Portal</h1>
+
+        <div class="card-container">
+            <a href="{{ url_for('report_item') }}" class="card">
+                <h2>📋 Report an Item</h2>
+            </a>
+
+            <a href="{{ url_for('view_items') }}" class="card">
+                <h2>🔍 View Lost Items</h2>
+            </a>
+        </div>
+
+        <div class="logout">
+            <p><a href="{{ url_for('logout') }}">Logout</a></p>
+        </div>
+    </div>
+</body>
+</html>
